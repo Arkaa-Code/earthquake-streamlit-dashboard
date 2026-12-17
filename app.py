@@ -25,11 +25,11 @@ def get_engine():
 
     url = URL.create(
         drivername="postgresql+psycopg2",
-        username=cfg["user"],
-        password=cfg["password"],
-        host=cfg["host"],
-        port=int(cfg["port"]),
-        database=cfg["dbname"],
+        username=cfg["postgres.svvgykfjrkvxxuunuetz"],
+        password=cfg["k9nwYOd8mUuwZJf6"],
+        host=cfg["aws-1-eu-west-1.pooler.supabase.com"],
+        port=int(cfg["5432"]),
+        database=cfg["postgres"],
         query={"sslmode": "require"},
     )
 
