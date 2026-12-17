@@ -19,21 +19,23 @@ st.caption(
 
 
 # Database Connection
+
 @st.cache_resource
 def get_engine():
     cfg = st.secrets["database"]
 
     url = URL.create(
         drivername="postgresql+psycopg2",
-        username=cfg["postgres.svvgykfjrkvxxuunuetz"],
-        password=cfg["k9nwYOd8mUuwZJf6"],
-        host=cfg["aws-1-eu-west-1.pooler.supabase.com"],
-        port=int(cfg["5432"]),
-        database=cfg["postgres"],
+        username=cfg["user"],
+        password=cfg["password"],
+        host=cfg["host"],
+        port=int(cfg["port"]),
+        database=cfg["dbname"],
         query={"sslmode": "require"},
     )
 
     return create_engine(url, pool_pre_ping=True)
+
 
 
 # Load Data
